@@ -467,9 +467,6 @@ function MobileNav({
 
   return (
     <nav className="fixed inset-x-3 bottom-3 z-30 rounded-2xl border border-white/10 bg-[#141416]/95 p-2 shadow-2xl shadow-black/50 backdrop-blur-xl lg:hidden">
-      <Link to="/" aria-label="MovieHunt home" className="mb-2 flex items-center justify-center">
-        <img src="/logo.webp" alt="" className="h-7 w-7 object-contain" />
-      </Link>
       <div className="mb-1 grid grid-cols-2 gap-1 rounded-xl border border-white/[0.07] bg-black/30 p-1">
         <button
           type="button"
@@ -1015,7 +1012,57 @@ function AppShell() {
       <div className="min-w-0 flex-1">
         <main className="mx-auto max-w-[1440px] px-4 pb-36 pt-3 sm:px-7 sm:pt-4 lg:px-10 lg:pb-12">
 
-          <div className="mb-2 flex min-h-7 items-center justify-between gap-3">
+
+          {/* Mobile Header: Brand on the left, Search on the right */}
+          <div className="mb-4 flex items-center justify-between gap-2 lg:hidden">
+
+            {/* Movie Hunt Branding */}
+            <Link
+              to="/"
+              aria-label="Movie Hunt home"
+              className="flex min-w-0 shrink-0 items-center gap-2"
+            >
+              <img
+                src="/logo.webp"
+                alt=""
+                className="h-9 w-9 shrink-0 object-contain"
+              />
+
+              <div className="min-w-0">
+                <div className="whitespace-nowrap text-[17px] font-bold leading-none tracking-tight text-white">
+                  Movie
+                  <span className={mode === 'movies' ? 'text-amber-400' : 'text-sky-300'}>
+                    Hunt
+                  </span>
+                </div>
+
+                <div className="mt-1 whitespace-nowrap text-[6.5px] font-medium uppercase tracking-[0.17em] text-zinc-500">
+                  your movie &amp; anime club
+                </div>
+              </div>
+            </Link>
+
+            {/* Search */}
+            <Link
+              to="/discover"
+              aria-label={`Search ${mode === 'movies' ? 'movies' : 'anime'}`}
+              className="flex h-10 min-w-0 max-w-[340px] flex-1 items-center gap-2 rounded-xl border border-white/[0.07] bg-white/[0.025] px-2.5 text-xs text-zinc-500 transition hover:border-white/15 hover:text-zinc-300 sm:px-3"
+            >
+              <Search size={16} className="shrink-0" />
+
+              <span className="min-w-0 truncate">
+                Search {mode === 'movies' ? 'movies' : 'anime'}, genres, people...
+              </span>
+
+              <span className="ml-auto hidden shrink-0 rounded border border-white/10 px-1.5 py-0.5 text-[10px] text-zinc-600 md:inline-flex">
+                /
+              </span>
+            </Link>
+          </div>
+
+          {/* Desktop Header: Preserve the existing breadcrumb and search */}
+          <div className="mb-2 hidden min-h-7 items-center justify-between gap-3 lg:flex">
+
             <div className="flex min-w-0 items-center gap-2 whitespace-nowrap text-xs text-zinc-500">
               <span>Movie Hunt</span>
               <ChevronRight size={13} />
@@ -1027,14 +1074,17 @@ function AppShell() {
               className="flex h-9 w-full min-w-[180px] max-w-[340px] shrink items-center gap-3 rounded-xl border border-white/[0.07] bg-white/[0.025] px-3 text-xs text-zinc-500 transition hover:border-white/15 hover:text-zinc-300"
             >
               <Search size={15} />
+
               <span className="truncate">
                 Search {mode === 'movies' ? 'movies' : 'anime'}, genres, people...
               </span>
+
               <span className="ml-auto rounded border border-white/10 px-1.5 py-0.5 text-[10px] text-zinc-600">
                 /
               </span>
             </Link>
           </div>
+
 
           <Routes>
             <Route path="/login" element={<LoginPage />} />
