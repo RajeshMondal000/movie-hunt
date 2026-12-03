@@ -5,7 +5,7 @@ type PageJumpProps = {
   page: number
   totalPages: number
   onGo: (page: number) => void
-  accent: 'amber' | 'violet'
+  accent: 'amber' | 'blue'
 }
 
 export function PageJump({
@@ -28,7 +28,7 @@ export function PageJump({
   const buttonStyle =
     accent === 'amber'
       ? 'bg-amber-400 text-zinc-950 hover:bg-amber-300'
-      : 'bg-violet-300 text-zinc-950 hover:bg-violet-200'
+      : 'bg-sky-300 text-zinc-950 hover:bg-sky-200'
 
   return (
     <form

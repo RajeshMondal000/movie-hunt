@@ -208,7 +208,7 @@ function ProfileNavLink({
           `flex min-w-0 flex-col items-center gap-1 rounded-xl px-1 py-1.5 text-[9px] font-medium ${isActive
             ? mode === 'movies'
               ? 'text-amber-300'
-              : 'text-violet-200'
+              : 'text-sky-200'
             : 'text-zinc-500'
           }`
         }
@@ -241,7 +241,7 @@ function ProfileNavLink({
           : `group flex items-center gap-3 rounded-xl px-3 py-3 text-[13px] font-medium transition ${isActive
             ? mode === 'movies'
               ? 'bg-amber-400/10 text-amber-300 ring-1 ring-amber-300/10'
-              : 'bg-violet-300/10 text-violet-200 ring-1 ring-violet-300/10'
+              : 'bg-sky-300/10 text-sky-200 ring-1 ring-sky-300/10'
             : 'text-zinc-500 hover:bg-white/[0.045] hover:text-zinc-200'
           }`
       }
@@ -308,14 +308,16 @@ function Sidebar({
   return (
     <aside className="sticky top-0 hidden h-screen w-[248px] shrink-0 flex-col border-r border-white/[0.07] bg-black/20 px-5 py-5 lg:flex">
       <Link to="/" className="mb-6 flex items-center gap-3 px-2">
-        <div className={`flex h-10 w-10 items-center justify-center rounded-xl text-zinc-950 shadow-lg ${mode === 'movies' ? 'bg-amber-500 shadow-amber-950/30' : 'bg-violet-300 shadow-violet-950/30'}`}>
-          <Clapperboard size={21} strokeWidth={2.3} />
-        </div>
+        <img
+          src="/logo.webp"
+          alt=""
+          className="h-10 w-10 shrink-0 object-contain"
+        />
         <div>
           <div className="text-[20px] font-bold tracking-tight text-white">
-            Movie<span className={mode === 'movies' ? 'text-amber-400' : 'text-violet-300'}>Hunt</span>
+            Movie<span className={mode === 'movies' ? 'text-amber-400' : 'text-sky-300'}>Hunt</span>
           </div>
-          <div className="text-[10px] font-medium uppercase tracking-[0.2em] text-zinc-500">
+          <div className="text-[7px] font-medium uppercase tracking-[0.2em] text-zinc-500">
             your movie & anime club
           </div>
         </div>
@@ -338,7 +340,7 @@ function Sidebar({
             type="button"
             aria-pressed={mode === 'anime'}
             onClick={() => onModeChange('anime')}
-            className={`rounded-lg px-2 py-2.5 text-xs font-semibold transition ${mode === 'anime' ? 'bg-violet-300 text-zinc-950 shadow' : 'text-zinc-500 hover:text-zinc-200'}`}
+            className={`rounded-lg px-2 py-2.5 text-xs font-semibold transition ${mode === 'anime' ? 'bg-sky-300 text-zinc-950 shadow' : 'text-zinc-500 hover:text-zinc-200'}`}
           >
             Anime
           </button>
@@ -374,7 +376,7 @@ function Sidebar({
                 `group flex items-center gap-3 rounded-xl px-3 py-3 text-[13px] font-medium transition ${isActive
                   ? mode === 'movies'
                     ? 'bg-amber-400/10 text-amber-300 ring-1 ring-amber-300/10'
-                    : 'bg-violet-300/10 text-violet-200 ring-1 ring-violet-300/10'
+                    : 'bg-sky-300/10 text-sky-200 ring-1 ring-sky-300/10'
                   : 'text-zinc-500 hover:bg-white/[0.045] hover:text-zinc-200'
                 }`
               }
@@ -383,7 +385,7 @@ function Sidebar({
               {item.label}
 
               {(item.label === 'AI picks' || item.label === 'Anime picks') && (
-                <span className={`ml-auto rounded-md px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider ${mode === 'movies' ? 'bg-amber-400/10 text-amber-300' : 'bg-violet-300/10 text-violet-200'}`}>
+                <span className={`ml-auto rounded-md px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider ${mode === 'movies' ? 'bg-amber-400/10 text-amber-300' : 'bg-sky-300/10 text-sky-200'}`}>
                   AI
                 </span>
               )}
@@ -465,6 +467,9 @@ function MobileNav({
 
   return (
     <nav className="fixed inset-x-3 bottom-3 z-30 rounded-2xl border border-white/10 bg-[#141416]/95 p-2 shadow-2xl shadow-black/50 backdrop-blur-xl lg:hidden">
+      <Link to="/" aria-label="MovieHunt home" className="mb-2 flex items-center justify-center">
+        <img src="/logo.webp" alt="" className="h-7 w-7 object-contain" />
+      </Link>
       <div className="mb-1 grid grid-cols-2 gap-1 rounded-xl border border-white/[0.07] bg-black/30 p-1">
         <button
           type="button"
@@ -478,7 +483,7 @@ function MobileNav({
           type="button"
           aria-pressed={mode === 'anime'}
           onClick={() => onModeChange('anime')}
-          className={`rounded-lg py-2 text-[10px] font-semibold transition ${mode === 'anime' ? 'bg-violet-300 text-zinc-950' : 'text-zinc-500 hover:text-zinc-200'}`}
+          className={`rounded-lg py-2 text-[10px] font-semibold transition ${mode === 'anime' ? 'bg-sky-300 text-zinc-950' : 'text-zinc-500 hover:text-zinc-200'}`}
         >
           Anime
         </button>
@@ -510,7 +515,7 @@ function MobileNav({
                 `flex min-w-0 flex-col items-center gap-1 rounded-xl px-1 py-1.5 text-[9px] font-medium ${isActive
                   ? mode === 'movies'
                     ? 'text-amber-300'
-                    : 'text-violet-200'
+                    : 'text-sky-200'
                   : 'text-zinc-500'
                 }`
               }
@@ -991,7 +996,14 @@ function AppShell() {
 
 
   return (
-    <div className="min-h-screen text-zinc-100 lg:flex">
+    <div
+      className="min-h-screen text-zinc-100 lg:flex"
+      style={mode === 'anime'
+        ? {
+          background: 'radial-gradient(ellipse at 75% -20%, rgba(37, 99, 235, 0.22), transparent 45%), radial-gradient(ellipse at 15% 50%, rgba(14, 165, 233, 0.06), transparent 50%), #09090b',
+        }
+        : undefined}
+    >
       <Sidebar
         mode={mode}
         onModeChange={changeMode}

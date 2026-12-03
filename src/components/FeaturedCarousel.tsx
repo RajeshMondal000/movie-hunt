@@ -22,7 +22,7 @@ type FeaturedCarouselProps = {
   slides: FeaturedCarouselSlide[]
   fallbackTitle: string
   fallbackDescription: string
-  accent: 'amber' | 'violet'
+  accent: 'amber' | 'blue'
   exploreHref: string
   exploreLabel: string
   libraryHref: string
@@ -46,6 +46,7 @@ export function FeaturedCarousel({
   const theme =
     accent === 'amber'
       ? {
+        surface: 'bg-[#151311]',
         border: 'border-amber-200/10',
         badge: 'border-amber-200/15 bg-amber-200/[0.06] text-amber-200',
         title: 'text-amber-300',
@@ -56,14 +57,15 @@ export function FeaturedCarousel({
         line: 'bg-amber-400/70',
       }
       : {
-        border: 'border-violet-300/10',
-        badge: 'border-violet-200/15 bg-violet-200/[0.06] text-violet-200',
-        title: 'text-violet-300',
-        button: 'bg-violet-300 text-zinc-950 hover:bg-violet-200',
-        dot: 'bg-violet-300',
-        hover: 'hover:text-violet-200',
-        glow: 'bg-[radial-gradient(ellipse_at_80%_40%,rgba(139,92,246,0.23),transparent_45%)]',
-        line: 'bg-violet-300/70',
+        surface: 'bg-[#101722]',
+        border: 'border-sky-300/10',
+        badge: 'border-sky-200/15 bg-sky-200/[0.06] text-sky-200',
+        title: 'text-sky-300',
+        button: 'bg-sky-300 text-zinc-950 hover:bg-sky-200',
+        dot: 'bg-sky-300',
+        hover: 'hover:text-sky-200',
+        glow: 'bg-[radial-gradient(ellipse_at_80%_40%,rgba(59,130,246,0.28),transparent_45%)]',
+        line: 'bg-sky-300/70',
       }
 
   useEffect(() => {
@@ -93,7 +95,7 @@ export function FeaturedCarousel({
       aria-label={eyebrow}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
-      className={`relative isolate aspect-auto min-h-[520px] overflow-hidden rounded-[26px] border bg-[#151311] lg:aspect-[2.21/1] lg:min-h-0 ${theme.border}`}
+      className={`relative isolate aspect-auto min-h-[520px] overflow-hidden rounded-[26px] border lg:aspect-[2.21/1] lg:min-h-0 ${theme.surface} ${theme.border}`}
     >
       {/* 1. Sliding Background Track */}
       {slides.length > 0 && (
